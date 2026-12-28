@@ -1,0 +1,79 @@
+/* Орбита-16. Цвета и панели те же, что в игре. Шрифт заголовков собран из букв игры:
+   сетка 10 точек на кегль, поэтому размеры кратны 10px. */
+@font-face{font-family:Orbita;src:url(orbita16.ttf) format("truetype");font-display:swap}
+:root{
+  --ink:#0b1020;--panel:#1d2747;--panel2:#28355e;--edge:#4a5c94;--light:#b9c6ec;
+  --text:#e8edf8;--dim:#b3c0e4;--gold:#ffc83d;--teal:#0f7484;--teal-hi:#127e8e;--shade:#a4306a;
+  --px:3px;--side:clamp(16px,5vw,72px);--bar:56px
+}
+*{box-sizing:border-box}
+html{background:#5aa2e4;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px);scrollbar-color:var(--edge) var(--ink)}
+body{margin:0;color:var(--text);font:400 18px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:var(--px) solid var(--gold);outline-offset:3px}
+#sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;image-rendering:pixelated;z-index:-1}
+img{display:block;max-width:100%;height:auto}
+h1,h2,.btn,.brand,.alt{font-family:Orbita,"Segoe UI",sans-serif;font-weight:400;-webkit-font-smoothing:none}
+h1,h2,p,ol,ul{margin:0}
+h1{color:#fff;font-size:clamp(50px,9.4vw,130px);line-height:1;white-space:nowrap;
+  text-shadow:.05em .05em 0 var(--shade),.1em .1em 0 var(--ink)}
+h2{color:var(--gold);font-size:30px;line-height:1.2;text-wrap:balance;margin-bottom:18px}
+p{max-width:62ch;text-wrap:pretty}
+p+p{margin-top:14px}
+
+/* Шапка с высотомером */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:2;display:flex;align-items:center;gap:20px;
+  padding:0 max(var(--side),env(safe-area-inset-right)) 0 max(var(--side),env(safe-area-inset-left));
+  background:var(--ink);border-bottom:var(--px) solid var(--panel2)}
+.brand{color:#fff;font-size:20px;text-decoration:none;white-space:nowrap}
+.alt{margin-left:auto;font-size:20px;color:var(--dim);white-space:nowrap}
+.alt b{display:inline-block;min-width:5.2em;text-align:right;font-weight:400;color:var(--gold)}
+
+/* Кнопки и панели игры: тёмный контур, светлая грань сверху и слева */
+.panel,.btn,.shot{border:var(--px) solid var(--ink)}
+.panel{background:var(--panel);padding:clamp(22px,3vw,36px);box-shadow:inset var(--px) var(--px) 0 var(--edge)}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-size:20px;line-height:1;text-decoration:none;text-align:center;white-space:nowrap;
+  padding:20px 28px;box-shadow:inset var(--px) var(--px) 0 var(--light),inset calc(var(--px)*-1) calc(var(--px)*-1) 0 #083c47}
+.btn:hover{background:var(--teal-hi)}
+.btn:active{box-shadow:inset var(--px) var(--px) 0 #083c47;padding:22px 28px 18px}
+.btn.small{padding:9px 14px}
+.btn.small:active{padding:11px 14px 7px}
+.btn.big{font-size:30px;padding:26px 40px}
+.fine{font-size:16px;color:var(--dim)}
+.shot{width:100%;background:var(--ink)}
+
+/* Слева содержание, справа летит ракета */
+section{padding:0 var(--side);width:min(72vw,1040px);margin:0 0 62vh}
+.hero{width:auto;min-height:100vh;min-height:100svh;padding-top:calc(var(--bar) + 9vh);margin-bottom:40vh}
+.lead{width:min(100%,440px);margin-top:44px}
+.lead p:first-child{font-size:20px;line-height:1.5}
+.lead .btn{margin:22px 0 16px}
+.story .panel{width:min(100%,680px)}
+.build .shot,.crew .shot{margin-top:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.crew .pair .shot{margin-top:0}
+.over{position:relative;width:min(78%,560px);margin:-90px 0 0 auto}
+.moon .shot{image-rendering:pixelated}
+.get{margin-bottom:0;padding-bottom:16vh;min-height:92vh}
+.get .panel{width:min(100%,680px)}
+.get .btn{margin:6px 0 16px}
+
+@media (max-width:760px){
+  :root{--px:2px;--bar:52px}
+  body{font-size:17px}
+  .brand{display:none}
+  .alt{margin:0 auto 0 0}
+  .alt b{min-width:0;text-align:left}
+  h1{font-size:min(50px,14.2vw)}
+  section{width:auto;margin-bottom:70vh}
+  .hero{display:flex;flex-direction:column;margin-bottom:30vh;padding-top:calc(var(--bar) + 24px);padding-bottom:20px}
+  .hero .lead{width:100%;margin-top:22px;padding:18px}
+  .lead p:first-child{font-size:18px}
+  .lead .btn{display:block;margin:16px 0 12px}
+  .get .btn.big{display:block;font-size:20px;padding:22px}
+  .fine{font-size:15px}
+  .pair{grid-template-columns:1fr}
+  .over{width:auto;margin:16px 0 0}
+  .get{margin-bottom:0;padding-bottom:62vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

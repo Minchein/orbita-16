@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Орбита-16: игра о ракетах для Android</title>
+<meta name="description" content="Построй ракету, подними её в небо и выведи на орбиту. Бесплатная игра для Android в 16-битном стиле.">
+<meta name="theme-color" content="#141b33">
+<meta property="og:title" content="Орбита-16">
+<meta property="og:description" content="Построй ракету, подними её в небо и выведи на орбиту. Игра для Android.">
+<meta property="og:image" content="img/share.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="orbita16.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#top">Орбита-16</a>
+  <p class="alt"><span>Высота</span> <b id="alt">0 км</b></p>
+  <a class="btn small" data-apk href="Orbita-16.apk">Скачать</a>
+</header>
+
+<main id="top">
+  <section class="hero" data-alt="0">
+    <h1>Орбита-16</h1>
+    <div class="panel lead">
+      <p>Построй ракету. Подними её в&nbsp;небо. Выведи на&nbsp;орбиту.</p>
+      <a class="btn" data-apk href="Orbita-16.apk">Скачать игру</a>
+      <p class="fine">Бесплатно, для Android</p>
+    </div>
+  </section>
+
+  <section class="story" data-alt="3">
+    <div class="panel">
+      <h2>Земля отпускает не&nbsp;сразу</h2>
+      <p>Сначала есть только замысел. Потом ракета на&nbsp;старте, отсчёт и&nbsp;огонь под двигателями. Она медленно отрывается от&nbsp;земли, и&nbsp;теперь всё зависит от&nbsp;твоих решений.</p>
+    </div>
+  </section>
+
+  <section class="build" data-alt="9">
+    <div class="panel">
+      <h2>Построй свою ракету</h2>
+      <p>Выбери двигатели, баки и&nbsp;груз. Лёгкая и&nbsp;дерзкая или тяжёлая и&nbsp;надёжная? Полёт честно покажет, что получилось.</p>
+    </div>
+    <img class="shot" src="img/hangar.png" width="1440" height="810" alt="Ангар: ракета с двумя ускорителями и список её частей">
+  </section>
+
+  <section class="plan" data-alt="24">
+    <div class="panel">
+      <h2>Выбери свой день</h2>
+      <p>Посмотри на&nbsp;небо, проложи путь и&nbsp;дождись хорошей погоды. Или рискни и&nbsp;стартуй под тучами.</p>
+    </div>
+    <div class="pair">
+      <img class="shot" src="img/weather.png" width="1440" height="810" loading="lazy" alt="День пуска: ракета на космодроме и прогноз погоды">
+      <img class="shot" src="img/plan.png" width="1440" height="810" loading="lazy" alt="Расчёт полёта: орбита вокруг Земли">
+    </div>
+  </section>
+
+  <section class="boom" data-alt="52">
+    <img class="shot" src="img/boom.png" width="1440" height="810" loading="lazy" alt="Ракета взрывается в небе">
+    <div class="panel over">
+      <h2>Космос не&nbsp;сдаётся легко</h2>
+      <p>Ракеты взрываются. Пойми, что пошло не&nbsp;так, исправь и&nbsp;снова выходи на&nbsp;старт. Тем дороже первая орбита.</p>
+    </div>
+  </section>
+
+  <section class="crew" data-alt="120">
+    <div class="panel">
+      <h2>Займи место в&nbsp;кабине</h2>
+      <p>Щёлкни тумблерами, нажми «Зажигание» и&nbsp;смотри, как за&nbsp;стеклом темнеет небо. Впереди станция, дорога домой и&nbsp;посадка.</p>
+    </div>
+    <img class="shot" src="img/cabin.png" width="1440" height="810" loading="lazy" alt="Кабина экипажа: иллюминаторы, тумблеры и красная кнопка «Зажигание»">
+    <div class="pair">
+      <img class="shot" src="img/dock.png" width="1440" height="810" loading="lazy" alt="Шаттл подходит к орбитальной станции">
+      <img class="shot" src="img/landing.png" width="1440" height="810" loading="lazy" alt="Шаттл заходит на посадку над полями">
+    </div>
+  </section>
+
+  <section class="moon" data-alt="230">
+    <img class="shot" src="img/moon.png" width="960" height="540" loading="lazy" alt="Аппарат летит от Земли к Луне">
+    <div class="panel over">
+      <h2>Однажды долети до&nbsp;Луны</h2>
+      <p>С&nbsp;каждым удачным пуском она всё ближе.</p>
+    </div>
+  </section>
+
+  <section class="story" data-alt="320">
+    <div class="panel">
+      <h2>Душа просила космоса</h2>
+      <p>Я&nbsp;инженер, и&nbsp;моя душа хотела игру о&nbsp;космосе. Такую, где за&nbsp;красивым полётом стоит честный расчёт, а&nbsp;каждая ракета немного твоя.</p>
+      <p>Так появилась «Орбита-16». В&nbsp;ней можно строить, рисковать или просто смотреть, как ракета уходит в&nbsp;небо. Мне было очень интересно её создавать. Теперь твоя очередь лететь.</p>
+    </div>
+  </section>
+
+  <section class="get" id="download" data-alt="400">
+    <div class="panel">
+      <h2>Космодром ждёт тебя</h2>
+      <a class="btn big" data-apk href="Orbita-16.apk">Скачать игру</a>
+      <p class="fine">Android&nbsp;8 и&nbsp;новее, 51&nbsp;МБ</p>
+      <p>Открой скачанный файл и&nbsp;нажми «Установить». Если Android попросит, разреши браузеру установку приложений.</p>
+    </div>
+  </section>
+</main>
+
+<script src="game/gfx.js"></script>
+<script src="game/parts.js"></script>
+<script src="game/weather.js"></script>
+<script src="game/rocket.js"></script>
+<script src="game/world.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
